@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG ESS Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="dashboard">
+        <header class="glass-panel">
+            <div class="header-content">
+                <svg viewBox="0 0 24 24" class="icon logo"><path fill="currentColor" d="M12 2L2 22h20L12 2zm0 3.8l6.8 13.2H5.2L12 5.8z"/></svg>
+                <h1>LG ESS Home</h1>
+            </div>
+            <div class="status-indicator">
+                <div id="connection-dot" class="dot red"></div>
+                <span id="connection-text">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <!-- Power Flow -->
+            <section class="glass-panel hero">
+                <h2>Power Flow</h2>
+                <div class="flow-diagram">
+                    <div class="flow-node" id="node-pv">
+                        <span class="label">Solar PV</span>
+                        <span class="value" id="val-pv_generation_power">-- W</span>
+                    </div>
+                    <div class="flow-node" id="node-grid">
+                        <span class="label">Grid</span>
+                        <span class="value" id="val-grid_power">-- W</span>
+                    </div>
+                    <div class="flow-node center" id="node-inverter">
+                        <span class="label">Inverter</span>
+                        <span class="value sub" id="val-inverter_status">--</span>
+                    </div>
+                    <div class="flow-node" id="node-home">
+                        <span class="label">Home</span>
+                        <span class="value" id="val-home_consumption_power">-- W</span>
+                    </div>
+                    <div class="flow-node" id="node-battery">
+                        <span class="label">Battery <span id="val-battery_soc" class="soc">--%</span></span>
+                        <span class="value" id="val-battery_power">-- W</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inverter Stats -->
+            <section class="glass-panel">
+                <h2>Inverter Details</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="label">AC Output</span>
+                        <span class="value" id="val-inverter_ac_power">-- W</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Self Consumption</span>
+                        <span class="value" id="val-inverter_self_consumption_power">-- W</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Cabinet Temp</span>
+                        <span class="value" id="val-cabinet_temperature">-- °C</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Transformer Temp</span>
+                        <span class="value" id="val-transformer_temperature">-- °C</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">AC Frequency</span>
+                        <span class="value" id="val-ac_frequency">-- Hz</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">PV Voltage</span>
+                        <span class="value" id="val-pv_voltage">-- V</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Battery Stats -->
+            <section class="glass-panel">
+                <h2>Battery Details</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="label">Status</span>
+                        <span class="value text-val" id="val-battery_status">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Depth of Discharge</span>
+                        <span class="value" id="val-battery_dod">-- %</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Voltage</span>
+                        <span class="value" id="val-battery_voltage">-- V</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Current</span>
+                        <span class="value" id="val-battery_current">-- A</span>
+                    </div>
+                </div>
+                <div class="progress-bar-container mt-4">
+                    <div class="progress-bar" id="battery-progress"></div>
+                </div>
+            </section>
+
+            <!-- Energy Totals -->
+            <section class="glass-panel wide">
+                <h2>Cumulative Energy</h2>
+                <div class="metrics-grid four-col">
+                    <div class="metric">
+                        <span class="label">PV Generation</span>
+                        <span class="value" id="val-pv_generation_energy">-- Wh</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Grid Import</span>
+                        <span class="value" id="val-grid_purchase_energy">-- Wh</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Grid Export</span>
+                        <span class="value" id="val-grid_feed_in_energy">-- Wh</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Home Consumption</span>
+                        <span class="value" id="val-home_consumption_energy">-- Wh</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Battery Charge</span>
+                        <span class="value" id="val-battery_charging_energy">-- Wh</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Battery Discharge</span>
+                        <span class="value" id="val-battery_discharging_energy">-- Wh</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
